@@ -462,6 +462,17 @@ $O/prepare_gravity.solverstatic.o: $O/SIEM_math_library.shared.o
 
 $O/finalize_simulation.solverstatic.o: $O/hdf5_io_server.solverstatic.o
 
+# io_server_hdf5 を使うファイルは .mod に直接依存させる（ビルド順を確実にする）
+$(FC_MODDIR)/io_server_hdf5.$(FC_MODEXT): $O/hdf5_io_server.solverstatic.o
+	@true
+
+$O/initialize_simulation.solverstatic.o: $(FC_MODDIR)/io_server_hdf5.$(FC_MODEXT)
+$O/read_forward_arrays_hdf5.solverstatic.o: $(FC_MODDIR)/io_server_hdf5.$(FC_MODEXT)
+$O/iterate_time.solverstatic.o: $(FC_MODDIR)/io_server_hdf5.$(FC_MODEXT)
+$O/iterate_time_undoatt.solverstatic.o: $(FC_MODDIR)/io_server_hdf5.$(FC_MODEXT)
+$O/write_movie_surface_hdf5.solverstatic.o: $(FC_MODDIR)/io_server_hdf5.$(FC_MODEXT)
+$O/save_forward_arrays_hdf5.solverstatic.o: $O/io_tester.solverstatic.o $(FC_MODDIR)/io_server_hdf5.$(FC_MODEXT)
+
 # ensure io_bandwidth module is available before compiling HDF5 I/O routines
 $O/hdf5_io_server.solverstatic.o: $O/io_tester.solverstatic.o
 $O/save_forward_arrays_hdf5.solverstatic.o: $O/io_tester.solverstatic.o
